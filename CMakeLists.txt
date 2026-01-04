@@ -11,6 +11,7 @@ set(THIS_PACKAGE_INCLUDE_DEPENDS
   pluginlib
   rclcpp
   rclcpp_lifecycle
+  serial
 )
 
 # Specify the required version of ros2_control
@@ -38,13 +39,14 @@ target_compile_features(diffdrive_arduino PUBLIC cxx_std_17)
 target_include_directories(diffdrive_arduino PUBLIC
 $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/hardware/include>
 $<INSTALL_INTERFACE:include/diffdrive_arduino>
+$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../serial/include>
 )
 target_link_libraries(diffdrive_arduino PUBLIC
   hardware_interface::hardware_interface
   pluginlib::pluginlib
   rclcpp::rclcpp
   rclcpp_lifecycle::rclcpp_lifecycle
-  serial
+  ${CMAKE_CURRENT_LIST_DIR}/../../build/serial/libserial.a
 )
 
 # Export hardware plugins
